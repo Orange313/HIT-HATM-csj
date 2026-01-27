@@ -1,0 +1,50 @@
+services:
+  opengauss-primary:
+    image: xcg0/opengauss-openeuler_22.03:xlog_tools
+    container_name: opengauss-primary
+    hostname: primary
+    privileged: true
+    networks:
+      opengauss-network:
+        ipv4_address: 172.18.0.10
+    ports:
+      - "127.0.0.1:15432:5432"
+    volumes:
+      - "../scripts/init-container.sh:/home/init-container.sh:ro"
+    command: ["bash", "/home/init-container.sh"]
+
+  opengauss-standby1:
+    image: xcg0/opengauss-openeuler_22.03:xlog_tools
+    container_name: opengauss-standby1
+    hostname: standby1
+    privileged: true
+    networks:
+      opengauss-network:
+        ipv4_address: 172.18.0.11
+    ports:
+      - "127.0.0.1:15433:5432"
+    volumes:
+      - "../scripts/init-container.sh:/home/init-container.sh:ro"
+    command: ["bash", "/home/init-container.sh"]
+
+  opengauss-standby2:
+    image: xcg0/opengauss-openeuler_22.03:xlog_tools
+    container_name: opengauss-standby2
+    hostname: standby2
+    privileged: true
+    networks:
+      opengauss-network:
+        ipv4_address: 172.18.0.12
+    ports:
+      - "127.0.0.1:15434:5432"
+    volumes:
+      - "../scripts/init-container.sh:/home/init-container.sh:ro"
+    command: ["bash", "/home/init-container.sh"]
+
+networks:
+  opengauss-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.18.0.0/16
+          gateway: 172.18.0.1

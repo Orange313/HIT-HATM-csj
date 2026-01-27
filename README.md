@@ -81,6 +81,8 @@ cd scripts
 ### 2.2 常用管理命令
 
 ```bash
+docker exec -it <容器名称> /bin/sh
+
 # 查看集群状态
 docker exec opengauss-primary su - omm -c "gs_ctl query -D /home/omm/data"
 
